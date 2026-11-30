@@ -215,7 +215,10 @@ public class DoBlockPlacementHandler implements IPlacementHandler
                 return item;
             }
             final ItemStack tempItem = new ItemStack(com.ldtteam.domumornamentum.block.ModBlocks.getInstance().getTimberFrames().get(2));
-            tempItem.applyComponents(item.getComponents());
+            // PORT26: copy only the patch (texture/BE data). getComponents() also includes the source
+            // item's prototype ITEM_MODEL/ITEM_NAME, which made the generic FRAMED stack render as the
+            // specific variant (e.g. "Down Gate") while requests only accepted plain Framed.
+            tempItem.applyComponents(item.getComponentsPatch());
             return tempItem;
         }
         return item;
